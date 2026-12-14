@@ -22,6 +22,7 @@
 | | App | Install |
 | :---: | --- | --- |
 | <img src="assets/seret.png" width="64" alt="Seret icon"> | [Seret](https://ilyabirman.net/seret/)<br>Video player. Apple Silicon, macOS 14 or later. | `brew install --cask megadevelopers/tap/seret` |
+| <img src="assets/bell.png" width="64" alt="Bell icon"> | [Bell](https://ilyabirman.net/bell/)<br>Rings at random times as a cue to pause. Apple Silicon, macOS 14.8 or later. | `brew install --cask megadevelopers/tap/bell` |
 
 ### Install
 
@@ -44,12 +45,13 @@ It also updates the recipe when the author uploads a new build under the same fi
 
 ### Gatekeeper
 
-The author does not notarize Seret with Apple, so Gatekeeper blocks it and macOS reports that the app is damaged.
+The author does not notarize Seret and Bell with Apple, so Gatekeeper blocks them and macOS reports that the app is damaged.
 The author's website tells you to clear the quarantine flag by hand.
 This tap runs the same command after it installs the app:
 
 ```sh
 xattr -dr com.apple.quarantine /Applications/Seret.app
+xattr -dr com.apple.quarantine /Applications/Bell.app
 ```
 
 Install from this tap only if you trust the author as much as you would when you download the app from the website.
@@ -77,6 +79,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for how to add a cask.
 | | Приложение | Установка |
 | :---: | --- | --- |
 | <img src="assets/seret.png" width="64" alt="Иконка Серета"> | [Серет](https://ilyabirman.ru/seret/)<br>Видеоплеер. Apple Silicon, macOS 14 и новее. | `brew install --cask megadevelopers/tap/seret` |
+| <img src="assets/bell.png" width="64" alt="Иконка Колокола"> | [Колокол](https://ilyabirman.ru/bell/)<br>Звонит в случайные моменты, чтобы напомнить остановиться. Apple Silicon, macOS 14.8 и новее. | `brew install --cask megadevelopers/tap/bell` |
 
 ### Установка
 
@@ -99,12 +102,13 @@ brew upgrade
 
 ### Gatekeeper
 
-Автор не нотаризует Серет в Apple, поэтому Gatekeeper его блокирует, и macOS пишет, что приложение повреждено.
+Автор не нотаризует Серет и Колокол в Apple, поэтому Gatekeeper их блокирует, и macOS пишет, что приложение повреждено.
 На сайте автора предлагают снять флаг карантина вручную.
 Tap выполняет ту же команду сразу после установки:
 
 ```sh
 xattr -dr com.apple.quarantine /Applications/Seret.app
+xattr -dr com.apple.quarantine /Applications/Bell.app
 ```
 
 Ставьте из этого tap'а, только если доверяете автору так же, как при скачивании с сайта.
