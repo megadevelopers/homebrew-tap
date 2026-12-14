@@ -1,7 +1,7 @@
-<h1 align="center">Ilya Birman's apps for Homebrew</h1>
+<h1 align="center">macOS apps for Homebrew</h1>
 
 <p align="center">
-  Unofficial <a href="https://brew.sh">Homebrew</a> tap for macOS apps by <a href="https://ilyabirman.net">Ilya Birman</a>
+  Unofficial <a href="https://brew.sh">Homebrew</a> tap for macOS apps
 </p>
 
 <p align="center">
