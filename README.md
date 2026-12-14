@@ -23,6 +23,7 @@
 | :---: | --- | --- |
 | <img src="assets/seret.png" width="64" alt="Seret icon"> | [Seret](https://ilyabirman.net/seret/)<br>Video player. Apple Silicon, macOS 14 or later. | `brew install --cask megadevelopers/tap/seret` |
 | <img src="assets/bell.png" width="64" alt="Bell icon"> | [Bell](https://ilyabirman.net/bell/)<br>Rings at random times as a cue to pause. Apple Silicon, macOS 14.8 or later. | `brew install --cask megadevelopers/tap/bell` |
+| <img src="assets/wake-up-soon.png" width="64" alt="Wake Up Soon icon"> | [Wake Up Soon](https://ilyabirman.net/wake-up-soon/)<br>Shows in the menu bar how much time is left to sleep. macOS 13.3 or later. | `brew install --cask megadevelopers/tap/wake-up-soon` |
 
 ### Install
 
@@ -80,6 +81,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for how to add a cask.
 | :---: | --- | --- |
 | <img src="assets/seret.png" width="64" alt="Иконка Серета"> | [Серет](https://ilyabirman.ru/seret/)<br>Видеоплеер. Apple Silicon, macOS 14 и новее. | `brew install --cask megadevelopers/tap/seret` |
 | <img src="assets/bell.png" width="64" alt="Иконка Колокола"> | [Колокол](https://ilyabirman.ru/bell/)<br>Звонит в случайные моменты, чтобы напомнить остановиться. Apple Silicon, macOS 14.8 и новее. | `brew install --cask megadevelopers/tap/bell` |
+| <img src="assets/wake-up-soon.png" width="64" alt="Иконка Вейкапсуна"> | [Вейкапсун](https://ilyabirman.ru/wake-up-soon/)<br>Показывает в строке меню, сколько осталось спать. macOS 13.3 и новее. | `brew install --cask megadevelopers/tap/wake-up-soon` |
 
 ### Установка
 
