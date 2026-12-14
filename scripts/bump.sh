@@ -5,8 +5,9 @@ set -euo pipefail
 
 cask="Casks/$1.rb"
 homepage="$(sed -nE 's/^  homepage "(.*)"/\1/p' "${cask}")"
+ext="$(sed -nE 's/^  url ".*\.(zip|dmg).*"/\1/p' "${cask}")"
 page="$(curl -fsSL "${homepage}")"
-file="$(grep -oE "ilyabirman-$1(-[0-9.]+)?\.(zip|dmg)" <<<"${page}" | sort -V | tail -n 1)"
+file="$(grep -oE "ilyabirman-$1(-[0-9.]+)?\.${ext}" <<<"${page}" | sort -V | tail -n 1)"
 
 tmp="$(mktemp -d)"
 trap 'rm -rf "${tmp}"' EXIT
