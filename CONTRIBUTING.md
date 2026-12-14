@@ -2,6 +2,8 @@
 
 Each app is one cask in `Casks/<token>.rb`.
 The daily `bump` workflow updates every cask in that folder with `scripts/bump.sh`.
+Each cask gets its own job, so a broken cask does not stop the others.
+A manual run on a branch other than `main` checks the casks but pushes nothing.
 
 ## Write the cask
 
