@@ -1,0 +1,24 @@
+# Settings for the Kody code review (https://kodus.io).
+# Kody reads this file only after "Prefer kodus-config.yml settings" is on
+# for this repository in the Kodus app (Code review → General).
+# Keys left out keep the values from the Kodus app.
+version: 2.0
+
+# Review pull requests into any branch, so stacked pull requests get a review too.
+baseBranches:
+  - '*'
+
+# Replaces the default list, which also skips **/*.json and so would skip
+# audit_exceptions/signing_audit_skiplist.json.
+ignorePaths:
+  - 'assets/**'
+
+reviewOptions:
+  bug: true
+  security: true
+  performance: false
+  business_logic: false
+
+# Keep the pull request descriptions that authors write.
+summary:
+  generatePRSummary: false
