@@ -28,7 +28,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          casks="$(gh api "repos/$GITHUB_REPOSITORY/contents/Casks?ref=$GITHUB_SHA" --jq '[.[].name | rtrimstr(".rb")]')"
+          casks="$(gh api "repos/$GITHUB_REPOSITORY/contents/Casks?ref=$GITHUB_SHA" --jq '[.[].name | select(endswith(".rb")) | rtrimstr(".rb")]')"
           echo "casks=$casks" >>"$GITHUB_OUTPUT"
 
   # One job per cask, so a broken cask does not stop the others.
