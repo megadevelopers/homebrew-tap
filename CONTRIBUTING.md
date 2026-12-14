@@ -7,12 +7,14 @@ A manual run on a branch other than `main` checks the casks but pushes nothing.
 
 ## Write the cask
 
-Use `seret.rb` as the template. `scripts/bump.sh` relies on these assumptions about the author's site:
+Use `seret.rb` as the template, or `wake-up-soon.rb` for a notarized app in a dmg.
+`scripts/bump.sh` relies on these assumptions about the author's site:
 
-- The `homepage` links to `ilyabirman-<token>-<version>.zip`, or to `ilyabirman-<token>.zip` if the file name has no version.
-- The zip is in `<homepage>download/`.
-- The zip holds one `.app`. If the file name has a version, the app's `CFBundleShortVersionString` equals it.
-- The author raises `CFBundleVersion` whenever a zip is re-uploaded under the same name.
+- The `homepage` links to `ilyabirman-<token>-<version>.zip` or `.dmg`, or to `ilyabirman-<token>.zip` if the file name has no version.
+  The extension is the same as in the cask's `url`, so `bump.sh` ignores a file of the other type.
+- The file is in `<homepage>download/`.
+- The zip or dmg holds one `.app`. If the file name has a version, the app's `CFBundleShortVersionString` equals it.
+- The author raises `CFBundleVersion` whenever a file is re-uploaded under the same name.
 
 `version` is the version that Homebrew reads from the app's `Info.plist`.
 Usually it is `"<CFBundleShortVersionString>,<CFBundleVersion>"`.
