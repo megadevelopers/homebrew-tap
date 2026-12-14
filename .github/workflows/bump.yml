@@ -1,0 +1,49 @@
+name: bump
+
+on:
+  schedule:
+    # Every day at 06:17 UTC
+    - cron: 17 6 * * *
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: bump
+
+defaults:
+  run:
+    shell: bash -xeuo pipefail {0}
+
+jobs:
+  bump:
+    runs-on: macos-26
+    permissions:
+      contents: write
+    steps:
+      - name: Set up Homebrew
+        id: set-up-homebrew
+        uses: Homebrew/actions/setup-homebrew@b5774e604ae5b43db5b6eb59a831cb604f1ce660 # 2026.12.07.1
+
+      - name: Set up git
+        uses: Homebrew/actions/git-user-config@b5774e604ae5b43db5b6eb59a831cb604f1ce660 # 2026.12.07.1
+
+      - name: Bump casks
+        env:
+          TAP_NAME: ${{ steps.set-up-homebrew.outputs.tap-name }}
+        run: |
+          brew trust "$TAP_NAME"
+          cd "$(brew --repository "$TAP_NAME")"
+          for cask in Casks/*.rb; do
+            token="$(basename "$cask" .rb)"
+            version="$(scripts/bump.sh "$token")"
+            git diff --quiet -- "$cask" && continue
+            brew style "$cask"
+            brew audit --cask --online "$TAP_NAME/$token"
+            git commit --message "$token $version" -- "$cask"
+          done
+
+      - name: Push commits
+        uses: Homebrew/actions/git-try-push@b5774e604ae5b43db5b6eb59a831cb604f1ce660 # 2026.12.07.1
+        with:
+          branch: main

@@ -1,20 +1,122 @@
-# Megadevelopers Tap
+<h1 align="center">Ilya Birman's apps for Homebrew</h1>
 
-## How do I install packages?
+<p align="center">
+  Unofficial <a href="https://brew.sh">Homebrew</a> tap for macOS apps by <a href="https://ilyabirman.net">Ilya Birman</a>
+</p>
 
-`brew install megadevelopers/tap/<package>`
+<p align="center">
+  <a href="https://github.com/megadevelopers/homebrew-tap/actions/workflows/tests.yml"><img src="https://github.com/megadevelopers/homebrew-tap/actions/workflows/tests.yml/badge.svg" alt="tests"></a>
+  <a href="https://github.com/megadevelopers/homebrew-tap/actions/workflows/bump.yml"><img src="https://github.com/megadevelopers/homebrew-tap/actions/workflows/bump.yml/badge.svg" alt="bump"></a>
+</p>
 
-You can also run `brew tap megadevelopers/tap` and then install by name.
-If a formula and a cask share a name, use `brew install --cask` to select the cask.
+<p align="center"><a href="#english">English</a> · <a href="#русский">Русский</a></p>
 
-Or, in a `brew bundle` `Brewfile`:
+## English
 
-```ruby
-tap "megadevelopers/tap"
-brew "<formula>"
-cask "<cask>"
+> [!IMPORTANT]
+> This tap is not affiliated with Ilya Birman. The apps and their icons belong to him.
+> The tap holds only install recipes. Every download comes from the author's website.
+
+### Apps
+
+| | App | Install |
+| :---: | --- | --- |
+| <img src="assets/seret.png" width="64" alt="Seret icon"> | [Seret](https://ilyabirman.net/seret/)<br>Video player. Apple Silicon, macOS 14 or later. | `brew install --cask megadevelopers/tap/seret` |
+
+### Install
+
+```sh
+brew install --cask megadevelopers/tap/seret
 ```
 
-## Documentation
+This command adds the tap and trusts only the `seret` cask.
+See [Tap Trust](https://docs.brew.sh/Tap-Trust) for how Homebrew trusts third-party taps.
 
-`brew help`, `man brew` or check [Homebrew's documentation](https://docs.brew.sh).
+### Update
+
+```sh
+brew upgrade
+```
+
+Once a day, a GitHub Actions workflow checks the author's website.
+It updates a recipe when it finds a new version.
+It also updates the recipe when the author uploads a new build under the same file name.
+
+### Gatekeeper
+
+The author does not notarize Seret with Apple, so Gatekeeper blocks it and macOS reports that the app is damaged.
+The author's website tells you to clear the quarantine flag by hand.
+This tap runs the same command after it installs the app:
+
+```sh
+xattr -dr com.apple.quarantine /Applications/Seret.app
+```
+
+Install from this tap only if you trust the author as much as you would when you download the app from the website.
+
+### Uninstall
+
+```sh
+brew uninstall --cask seret         # remove the app
+brew uninstall --cask --zap seret   # also remove its settings
+```
+
+### Missing an app?
+
+Open an [issue](https://github.com/megadevelopers/homebrew-tap/issues) with a link to the app's page.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to add a cask.
+
+## Русский
+
+> [!IMPORTANT]
+> Этот tap не связан с Ильёй Бирманом. Приложения и их иконки принадлежат ему.
+> В tap'е лежат только рецепты установки. Все файлы скачиваются с сайта автора.
+
+### Приложения
+
+| | Приложение | Установка |
+| :---: | --- | --- |
+| <img src="assets/seret.png" width="64" alt="Иконка Серета"> | [Серет](https://ilyabirman.ru/seret/)<br>Видеоплеер. Apple Silicon, macOS 14 и новее. | `brew install --cask megadevelopers/tap/seret` |
+
+### Установка
+
+```sh
+brew install --cask megadevelopers/tap/seret
+```
+
+Команда подключает tap и доверяет только cask'у `seret`.
+Как Homebrew доверяет сторонним tap'ам, описано в [Tap Trust](https://docs.brew.sh/Tap-Trust).
+
+### Обновление
+
+```sh
+brew upgrade
+```
+
+Раз в день GitHub Actions проверяет сайт автора.
+Если там вышла новая версия, рецепт обновляется.
+Рецепт обновляется и тогда, когда автор выкладывает новую сборку под тем же именем файла.
+
+### Gatekeeper
+
+Автор не нотаризует Серет в Apple, поэтому Gatekeeper его блокирует, и macOS пишет, что приложение повреждено.
+На сайте автора предлагают снять флаг карантина вручную.
+Tap выполняет ту же команду сразу после установки:
+
+```sh
+xattr -dr com.apple.quarantine /Applications/Seret.app
+```
+
+Ставьте из этого tap'а, только если доверяете автору так же, как при скачивании с сайта.
+
+### Удаление
+
+```sh
+brew uninstall --cask seret         # удалить приложение
+brew uninstall --cask --zap seret   # удалить вместе с настройками
+```
+
+### Нет нужного приложения?
+
+Откройте [issue](https://github.com/megadevelopers/homebrew-tap/issues) со ссылкой на страницу приложения.
+Как добавить cask, описано в [CONTRIBUTING.md](CONTRIBUTING.md).
