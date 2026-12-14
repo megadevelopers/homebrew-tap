@@ -7,13 +7,17 @@ The daily `bump` workflow updates every cask in that folder with `scripts/bump.s
 
 Use `seret.rb` as the template. `scripts/bump.sh` relies on these assumptions about the author's site:
 
-- The `homepage` links to `ilyabirman-<token>-<version>.zip`.
-- The zip is at `<homepage>download/ilyabirman-<token>-<version>.zip`.
-- The zip holds one `.app`. Its `CFBundleShortVersionString` equals `<version>` in the file name.
+- The `homepage` links to `ilyabirman-<token>-<version>.zip`, or to `ilyabirman-<token>.zip` if the file name has no version.
+- The zip is in `<homepage>download/`.
+- The zip holds one `.app`. If the file name has a version, the app's `CFBundleShortVersionString` equals it.
 - The author raises `CFBundleVersion` whenever a zip is re-uploaded under the same name.
 
-`version` is `"<CFBundleShortVersionString>,<CFBundleVersion>"`.
+`version` is the version that Homebrew reads from the app's `Info.plist`.
+Usually it is `"<CFBundleShortVersionString>,<CFBundleVersion>"`.
+If `CFBundleVersion` repeats the short version, as Bell's `1` and `1.0` do, Homebrew uses only `<CFBundleShortVersionString>`.
 The `url` builds the file name from `version.csv.first`.
+If the file name has no version, the `url` ends with `?v=#{version}`, as in `bell.rb`.
+The site ignores this parameter, but `brew audit` needs a version in the `url` to accept a `sha256`.
 Keep the `livecheck` block from `seret.rb`, so `brew livecheck` and `brew audit` agree with `version`.
 
 If the first three assumptions break, the bump workflow fails on `bump.sh` or on `brew audit`, and the cask stays unchanged.
