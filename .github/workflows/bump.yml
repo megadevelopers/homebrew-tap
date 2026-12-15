@@ -61,6 +61,9 @@ jobs:
           git diff --quiet -- "Casks/$CASK.rb" && exit 0
           brew style "Casks/$CASK.rb"
           brew audit --cask --online "$TAP_NAME/$CASK"
+          # Pushes made with GITHUB_TOKEN do not start the tests workflow, so install here.
+          brew install --cask "$TAP_NAME/$CASK"
+          brew uninstall --cask "$TAP_NAME/$CASK"
           git commit --message "$CASK $version" -- "Casks/$CASK.rb"
 
       # setup-homebrew checks out the run's commit as local `main`,
