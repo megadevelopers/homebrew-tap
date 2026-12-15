@@ -69,6 +69,11 @@ brew uninstall --cask --zap seret   # also remove its settings
 Open an [issue](https://github.com/megadevelopers/homebrew-tap/issues) with a link to the app's page.
 See [CONTRIBUTING.md](CONTRIBUTING.md) for how to add a cask.
 
+### License
+
+The recipes and scripts are under the [BSD 2-Clause License](LICENSE).
+The app icons in `assets/` belong to the apps' authors.
+
 ## Русский
 
 > [!IMPORTANT]
@@ -126,3 +131,8 @@ brew uninstall --cask --zap seret   # удалить вместе с настр�
 
 Откройте [issue](https://github.com/megadevelopers/homebrew-tap/issues) со ссылкой на страницу приложения.
 Как добавить cask, описано в [CONTRIBUTING.md](CONTRIBUTING.md).
+
+### Лицензия
+
+Рецепты и скрипты распространяются по [лицензии BSD 2-Clause](LICENSE).
+Иконки приложений в `assets/` принадлежат авторам приложений.
