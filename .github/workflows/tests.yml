@@ -1,10 +1,19 @@
 name: tests
 
+# Changes to these files do not touch the casks, so they do not need a macOS runner.
 on:
   push:
     branches:
       - main
+    paths-ignore: &no-casks
+      - "**.md"
+      - LICENSE
+      - assets/**
+      - .github/ISSUE_TEMPLATE/**
+      - .kody/**
+      - kodus-config.yml
   pull_request:
+    paths-ignore: *no-casks
 
 permissions: {}
 
