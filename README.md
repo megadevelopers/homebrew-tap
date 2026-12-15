@@ -66,7 +66,7 @@ brew uninstall --cask --zap seret   # also remove its settings
 
 ### Missing an app?
 
-Open an [issue](https://github.com/megadevelopers/homebrew-tap/issues) with a link to the app's page.
+Open an [issue](https://github.com/megadevelopers/homebrew-tap/issues/new?template=app.yml) with a link to the app's page.
 See [CONTRIBUTING.md](CONTRIBUTING.md) for how to add a cask.
 
 ## Русский
@@ -124,5 +124,5 @@ brew uninstall --cask --zap seret   # удалить вместе с настр�
 
 ### Нет нужного приложения?
 
-Откройте [issue](https://github.com/megadevelopers/homebrew-tap/issues) со ссылкой на страницу приложения.
+Откройте [issue](https://github.com/megadevelopers/homebrew-tap/issues/new?template=app.yml) со ссылкой на страницу приложения.
 Как добавить cask, описано в [CONTRIBUTING.md](CONTRIBUTING.md).

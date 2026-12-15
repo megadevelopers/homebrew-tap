@@ -1,0 +1,26 @@
+name: Add an app · Добавить приложение
+description: Ask to add a macOS app to the tap · Попросить добавить приложение для macOS
+title: "Add "
+body:
+  - type: input
+    id: page
+    attributes:
+      label: App page · Страница приложения
+      description: The app's page on its author's website · Страница приложения на сайте автора
+      placeholder: https://
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: search
+    attributes:
+      label: Homebrew
+      options:
+        - label: "`brew search --cask <app>` does not find the app · `brew search --cask <приложение>` не находит приложение"
+          required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes · Заметки
+      description: Anything else, for example the Mac models or the macOS versions the app needs · Что-то ещё, например на каких Mac или версиях macOS работает приложение
