@@ -19,10 +19,18 @@ jobs:
   list:
     runs-on: ubuntu-latest
     permissions:
+      actions: write
       contents: read
     outputs:
       casks: ${{ steps.list.outputs.casks }}
     steps:
+      # In a public repository, GitHub turns off the schedule after 60 days without activity.
+      # Enabling the workflow again starts that count over.
+      - name: Keep the schedule on
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method PUT "repos/$GITHUB_REPOSITORY/actions/workflows/bump.yml/enable"
+
       - name: List casks
         id: list
         env:
