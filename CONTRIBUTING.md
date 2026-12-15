@@ -58,3 +58,6 @@ sips -s format png -Z 256 /Applications/<App>.app/Contents/Resources/AppIcon.icn
 ```
 
 Add a row to the apps table in both the English and the Russian section.
+Each table is sorted by the app's name in the alphabet of its language, so the two tables can list the apps in different orders.
+For example, Bell comes before Seret, and Вейкапсун comes before Колокол.
+The app names in the Gatekeeper section follow the same rule.
