@@ -6,6 +6,7 @@ set -euo pipefail
 cask="Casks/$1.rb"
 homepage="$(sed -nE 's/^  homepage "(.*)"/\1/p' "${cask}")"
 ext="$(sed -nE 's/^  url ".*\.(zip|dmg).*"/\1/p' "${cask}")"
+app="$(sed -nE 's/^  app "([^"]*)".*/\1/p' "${cask}")"
 page="$(curl -fsSL "${homepage}")"
 file="$(grep -oE "ilyabirman-$1(-[0-9.]+)?\.${ext}" <<<"${page}" | sort -V | tail -n 1)"
 
@@ -13,11 +14,11 @@ tmp="$(mktemp -d)"
 trap 'rm -rf "${tmp}"' EXIT
 curl -fsSL -o "${tmp}/${file}" "${homepage}download/${file}"
 case "${file}" in
-  *.zip) unzip -p "${tmp}/${file}" '*.app/Contents/Info.plist' >"${tmp}/Info.plist" ;;
+  *.zip) unzip -p "${tmp}/${file}" "${app}/Contents/Info.plist" >"${tmp}/Info.plist" ;;
   *) # .dmg
     hdiutil attach -quiet -nobrowse -readonly -mountpoint "${tmp}/mnt" "${tmp}/${file}"
     trap 'hdiutil detach -quiet "${tmp}/mnt"; rm -rf "${tmp}"' EXIT
-    cp "${tmp}"/mnt/*.app/Contents/Info.plist "${tmp}/Info.plist"
+    cp "${tmp}/mnt/${app}/Contents/Info.plist" "${tmp}/Info.plist"
     ;;
 esac
 

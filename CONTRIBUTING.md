@@ -13,7 +13,7 @@ Use `seret.rb` as the template, or `wake-up-soon.rb` for a notarized app in a dm
 - The `homepage` links to `ilyabirman-<token>-<version>.zip` or `.dmg`, or to `ilyabirman-<token>.zip` if the file name has no version.
   The extension is the same as in the cask's `url`, so `bump.sh` ignores a file of the other type.
 - The file is in `<homepage>download/`.
-- The zip or dmg holds one `.app`. If the file name has a version, the app's `CFBundleShortVersionString` equals it.
+- The `.app` from the cask's `app` stanza is at the top level of the zip or dmg. If the file name has a version, the app's `CFBundleShortVersionString` equals it.
 - The author raises `CFBundleVersion` whenever a file is re-uploaded under the same name.
 
 `version` is the version that Homebrew reads from the app's `Info.plist`.
