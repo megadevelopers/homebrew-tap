@@ -32,9 +32,9 @@ If the first three assumptions break, the bump workflow fails on `bump.sh` or on
 When the author uploads a new build under the same file name, the cask's `sha256` is wrong until the next `bump`, and the install fails.
 To avoid that, `seret.rb` downloads a copy from this repository's releases.
 
-The `bump` workflow creates the release with `scripts/mirror.sh`.
-The release holds the file that matches the cask's `sha256`.
-Its description says that the sources of the bundled open source libraries are on the `homepage`.
+In the `bump` workflow, `bump.sh` downloads the author's file, creates the release with `scripts/mirror.sh` and only then updates the cask.
+On your computer, `bump.sh` updates the cask but does not create a release.
+The release description says that the sources of the bundled open source libraries are on the `homepage`.
 The LGPL requires that, so check that the author publishes them there.
 If the author uploads a new build and does not raise `CFBundleVersion`, the workflow fails, because the release for that version already exists.
 
