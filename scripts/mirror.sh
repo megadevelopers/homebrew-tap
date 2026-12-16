@@ -12,7 +12,8 @@ homepage="$(jq -r '.casks[0].homepage' <<<"${cask}")"
 
 IFS=/ read -r _ _ _ owner repo _ _ tag file <<<"${url}"
 export GH_REPO="${owner}/${repo}"
-gh release view "${tag}" && exit 0
+# Unlike `gh release view`, this does not find a draft left by an interrupted upload.
+gh api --silent "repos/${GH_REPO}/releases/tags/${tag}" && exit 0
 
 tmp="$(mktemp -d)"
 trap 'rm -rf "${tmp}"' EXIT
