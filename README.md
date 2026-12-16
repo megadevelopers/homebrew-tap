@@ -16,7 +16,7 @@
 > [!IMPORTANT]
 > This tap is not affiliated with Ilya Birman. The apps and their icons belong to him.
 > Bell and Wake Up Soon are downloaded from the author's website.
-> Seret is downloaded from this repository's [releases](https://github.com/megadevelopers/homebrew-tap/releases), which hold unmodified copies of the author's files, published with permission.
+> Seret is downloaded from this repository's [releases](https://github.com/megadevelopers/homebrew-tap/releases), which hold unmodified copies of the author's file, published with permission.
 
 ### Apps
 
@@ -79,7 +79,7 @@ The app icons in `assets/` and the files in the releases belong to the apps' aut
 > [!IMPORTANT]
 > Этот tap не связан с Ильёй Бирманом. Приложения и их иконки принадлежат ему.
 > Вейкапсун и Колокол скачиваются с сайта автора.
-> Серет скачивается из [релизов](https://github.com/megadevelopers/homebrew-tap/releases) этого репозитория: там лежат неизменённые копии файлов автора, выложенные с его разрешения.
+> Серет скачивается из [релизов](https://github.com/megadevelopers/homebrew-tap/releases) этого репозитория: там лежат неизменённые копии файла автора, выложенные с его разрешения.
 
 ### Приложения
 

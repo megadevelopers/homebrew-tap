@@ -8,8 +8,11 @@ cask "seret" do
   homepage "https://ilyabirman.net/seret/"
 
   livecheck do
-    url "https://ilyabirman.net/seret/download/ilyabirman-seret-#{version.csv.first}.zip"
-    strategy :extract_plist
+    url :url
+    regex(/^seret-(.+)-(.+)$/i)
+    strategy :git do |tags, regex|
+      tags.filter_map { |tag| tag.match(regex)&.captures&.join(",") }
+    end
   end
 
   depends_on arch: :arm64

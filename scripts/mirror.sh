@@ -14,15 +14,11 @@ IFS=/ read -r _ _ _ owner repo _ _ tag file <<<"${url}"
 export GH_REPO="${owner}/${repo}"
 gh release view "${tag}" && exit 0
 
-# The LGPL requires the sources of the bundled libraries next to the app.
-page="$(curl -fsSL "${homepage}")"
-sources="$(grep -oE "ilyabirman-$1-[^\"]*-sources\.zip" <<<"${page}" | sort -V | tail -n 1)"
-
 tmp="$(mktemp -d)"
 trap 'rm -rf "${tmp}"' EXIT
 curl -fsSL -o "${tmp}/${file}" "${homepage}download/${file}"
 shasum -a 256 --check <<<"${sha256}  ${tmp}/${file}"
-curl -fsSL -o "${tmp}/${sources}" "${homepage}download/${sources}"
 
-gh release create "${tag}" "${tmp}/${file}" "${tmp}/${sources}" \
-  --notes "Unmodified copies of the files from ${homepage}. The app belongs to its author."
+# The LGPL requires clear directions to the sources of the bundled libraries.
+gh release create "${tag}" "${tmp}/${file}" --notes "Unmodified copy of the file from ${homepage}
+The app belongs to its author. The sources of the open source libraries in it are on the same page."

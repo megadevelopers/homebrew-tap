@@ -33,15 +33,16 @@ When the author uploads a new build under the same file name, the cask's `sha256
 To avoid that, `seret.rb` downloads a copy from this repository's releases.
 
 The `bump` workflow creates the release with `scripts/mirror.sh`.
-The release holds the file that matches the cask's `sha256`, and `ilyabirman-<token>-…-sources.zip` from the `homepage`.
-The second file has the sources of the bundled LGPL libraries. The script fails if the `homepage` does not link to it.
+The release holds the file that matches the cask's `sha256`.
+Its description says that the sources of the bundled open source libraries are on the `homepage`.
+The LGPL requires that, so check that the author publishes them there.
 If the author uploads a new build and does not raise `CFBundleVersion`, the workflow fails, because the release for that version already exists.
 
 To do the same for another app:
 
 1. Get the author's permission to redistribute the files.
 2. Add the cask with the author's `url` first. `brew audit --new` rejects downloads from a GitHub repository with few stars.
-3. In a second pull request, copy the `url` and the `livecheck` block from `seret.rb`.
+3. In a second pull request, copy the `url` and the `livecheck` block from `seret.rb`. The `livecheck` block reads the version from the release tags.
 4. Run the `bump` workflow on that branch. It creates the release, and without it the tests fail.
 
 ## Allow apps that are not notarized
