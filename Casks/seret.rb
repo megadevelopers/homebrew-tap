@@ -17,6 +17,8 @@ cask "seret" do
 
   app "Seret.app"
 
+  uninstall quit: "net.ilyabirman.Seret"
+
   zap trash: [
     "~/Library/Preferences/net.ilyabirman.Seret.plist",
     "~/Library/Saved Application State/net.ilyabirman.Seret.savedState",
