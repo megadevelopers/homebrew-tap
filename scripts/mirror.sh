@@ -16,7 +16,7 @@ gh release view "${tag}" && exit 0
 
 # The LGPL requires the sources of the bundled libraries next to the app.
 page="$(curl -fsSL "${homepage}")"
-sources="$(grep -oE "ilyabirman-$1-[^\"]*-sources\.zip" <<<"${page}")"
+sources="$(grep -oE "ilyabirman-$1-[^\"]*-sources\.zip" <<<"${page}" | sort -V | tail -n 1)"
 
 tmp="$(mktemp -d)"
 trap 'rm -rf "${tmp}"' EXIT
