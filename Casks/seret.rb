@@ -17,10 +17,6 @@ cask "seret" do
 
   app "Seret.app"
 
-  postflight_steps do
-    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/Seret.app"]
-  end
-
   zap trash: [
     "~/Library/Preferences/net.ilyabirman.Seret.plist",
     "~/Library/Saved Application State/net.ilyabirman.Seret.savedState",

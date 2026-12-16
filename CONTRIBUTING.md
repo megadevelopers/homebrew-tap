@@ -7,7 +7,7 @@ A manual run on a branch other than `main` checks the casks but pushes nothing.
 
 ## Write the cask
 
-Use `seret.rb` as the template, or `wake-up-soon.rb` for a notarized app in a dmg.
+Use `seret.rb` as the template, or `wake-up-soon.rb` for an app in a dmg.
 `scripts/bump.sh` relies on these assumptions about the author's site:
 
 - The `homepage` links to `ilyabirman-<token>-<version>.zip` or `.dmg`, or to `ilyabirman-<token>.zip` if the file name has no version.
@@ -33,12 +33,12 @@ For such an app, add its token to `audit_exceptions/signing_audit_skiplist.json`
 
 ```json
 {
-  "seret": "all",
+  "bell": "all",
   "<token>": "all"
 }
 ```
 
-Then add the `postflight_steps` block from `seret.rb` and explain the Gatekeeper behaviour in `README.md`.
+Then add the `postflight_steps` block from `bell.rb` and explain the Gatekeeper behaviour in `README.md`.
 
 ## Check the cask locally
 
