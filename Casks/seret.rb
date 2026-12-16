@@ -17,9 +17,7 @@ cask "seret" do
 
   app "Seret.app"
 
-  postflight_steps do
-    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/Seret.app"]
-  end
+  uninstall quit: "net.ilyabirman.Seret"
 
   zap trash: [
     "~/Library/Preferences/net.ilyabirman.Seret.plist",

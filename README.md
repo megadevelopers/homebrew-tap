@@ -46,13 +46,12 @@ It also updates the recipe when the author uploads a new build under the same fi
 
 ### Gatekeeper
 
-The author does not notarize Bell and Seret with Apple, so Gatekeeper blocks them and macOS reports that the app is damaged.
+The author does not notarize Bell with Apple, so Gatekeeper blocks it and macOS reports that the app is damaged.
 The author's website tells you to clear the quarantine flag by hand.
 This tap runs the same command after it installs the app:
 
 ```sh
 xattr -dr com.apple.quarantine /Applications/Bell.app
-xattr -dr com.apple.quarantine /Applications/Seret.app
 ```
 
 Install from this tap only if you trust the author as much as you would when you download the app from the website.
@@ -109,13 +108,12 @@ brew upgrade
 
 ### Gatekeeper
 
-Автор не нотаризует Колокол и Серет в Apple, поэтому Gatekeeper их блокирует, и macOS пишет, что приложение повреждено.
+Автор не нотаризует Колокол в Apple, поэтому Gatekeeper его блокирует, и macOS пишет, что приложение повреждено.
 На сайте автора предлагают снять флаг карантина вручную.
 Tap выполняет ту же команду сразу после установки:
 
 ```sh
 xattr -dr com.apple.quarantine /Applications/Bell.app
-xattr -dr com.apple.quarantine /Applications/Seret.app
 ```
 
 Ставьте из этого tap'а, только если доверяете автору так же, как при скачивании с сайта.
