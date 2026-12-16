@@ -15,7 +15,8 @@
 
 > [!IMPORTANT]
 > This tap is not affiliated with Ilya Birman. The apps and their icons belong to him.
-> The tap holds only install recipes. Every download comes from the author's website.
+> Bell and Wake Up Soon are downloaded from the author's website.
+> Seret is downloaded from this repository's [releases](https://github.com/megadevelopers/homebrew-tap/releases), which hold unmodified copies of the author's file, published with permission.
 
 ### Apps
 
@@ -71,13 +72,14 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for how to add a cask.
 ### License
 
 The recipes and scripts are under the [BSD 2-Clause License](LICENSE).
-The app icons in `assets/` belong to the apps' authors.
+The app icons in `assets/` and the files in the releases belong to the apps' authors.
 
 ## Русский
 
 > [!IMPORTANT]
 > Этот tap не связан с Ильёй Бирманом. Приложения и их иконки принадлежат ему.
-> В tap'е лежат только рецепты установки. Все файлы скачиваются с сайта автора.
+> Вейкапсун и Колокол скачиваются с сайта автора.
+> Серет скачивается из [релизов](https://github.com/megadevelopers/homebrew-tap/releases) этого репозитория: там лежат неизменённые копии файла автора, выложенные с его разрешения.
 
 ### Приложения
 
@@ -133,4 +135,4 @@ brew uninstall --cask --zap seret   # удалить вместе с настр�
 ### Лицензия
 
 Рецепты и скрипты распространяются по [лицензии BSD 2-Clause](LICENSE).
-Иконки приложений в `assets/` принадлежат авторам приложений.
+Иконки приложений в `assets/` и файлы в релизах принадлежат авторам приложений.
