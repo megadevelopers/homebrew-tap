@@ -28,7 +28,8 @@ version="$(brew ruby -e 'require "bundle_version"; puts Homebrew::BundleVersion.
 sha256="$(shasum -a 256 "${tmp}/${file}" | cut -d ' ' -f 1)"
 
 # The release comes first, so that the cask never points to a release that does not exist.
-if [[ -n "${GITHUB_ACTIONS:-}" ]] && grep -q '^  url "https://github.com/megadevelopers/' "${cask}"; then
+if [[ -n "${GITHUB_ACTIONS:-}" ]] && grep -q '^  url "https://github.com/megadevelopers/' "${cask}"
+then
   scripts/mirror.sh "$1-${version//,/-}" "${tmp}/${file}" "${homepage}" >&2
 fi
 
