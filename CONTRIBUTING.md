@@ -3,11 +3,12 @@
 Each app is one cask in `Casks/<token>.rb`.
 The daily `bump` workflow updates every cask in that folder with `scripts/bump.sh`.
 Each cask gets its own job, so a broken cask does not stop the others.
-A manual run on a branch other than `main` checks the casks but pushes nothing.
+A manual run on a branch other than `main` checks the casks but pushes no commits.
+On any branch, it creates a [release](#download-from-a-github-release) that a cask needs and that does not exist yet.
 
 ## Write the cask
 
-Use `seret.rb` as the template, or `wake-up-soon.rb` for an app in a dmg.
+Use `wake-up-soon.rb` as the template, or `bell.rb` if the file name has no version.
 `scripts/bump.sh` relies on these assumptions about the author's site:
 
 - The `homepage` links to `ilyabirman-<token>-<version>.zip` or `.dmg`, or to `ilyabirman-<token>.zip` if the file name has no version.
@@ -22,9 +23,26 @@ If `CFBundleVersion` repeats the short version, as Bell's `1` and `1.0` do, Home
 The `url` builds the file name from `version.csv.first`.
 If the file name has no version, the `url` ends with `?v=#{version}`, as in `bell.rb`.
 The site ignores this parameter, but `brew audit` needs a version in the `url` to accept a `sha256`.
-Keep the `livecheck` block from `seret.rb`, so `brew livecheck` and `brew audit` agree with `version`.
+Keep the `livecheck` block from the template, so `brew livecheck` and `brew audit` agree with `version`.
 
 If the first three assumptions break, the bump workflow fails on `bump.sh` or on `brew audit`, and the cask stays unchanged.
+
+## Download from a GitHub release
+
+When the author uploads a new build under the same file name, the cask's `sha256` is wrong until the next `bump`, and the install fails.
+To avoid that, `seret.rb` downloads a copy from this repository's releases.
+
+The `bump` workflow creates the release with `scripts/mirror.sh`.
+The release holds the file that matches the cask's `sha256`, and `ilyabirman-<token>-…-sources.zip` from the `homepage`.
+The second file has the sources of the bundled LGPL libraries. The script fails if the `homepage` does not link to it.
+If the author uploads a new build and does not raise `CFBundleVersion`, the workflow fails, because the release for that version already exists.
+
+To do the same for another app:
+
+1. Get the author's permission to redistribute the files.
+2. Add the cask with the author's `url` first. `brew audit --new` rejects downloads from a GitHub repository with few stars.
+3. In a second pull request, copy the `url` and the `livecheck` block from `seret.rb`.
+4. Run the `bump` workflow on that branch. It creates the release, and without it the tests fail.
 
 ## Allow apps that are not notarized
 
