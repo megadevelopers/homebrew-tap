@@ -60,20 +60,33 @@ jobs:
         uses: Homebrew/actions/git-user-config@adc387859055a3361ce97cd8b835d79563269a3f # 2026.12.21.1
 
       - name: Bump cask
+        id: bump
         env:
+          # For scripts/mirror.sh, which bump.sh runs
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
           TAP_NAME: ${{ steps.set-up-homebrew.outputs.tap-name }}
           CASK: ${{ matrix.cask }}
         run: |
           brew trust "$TAP_NAME"
           cd "$(brew --repository "$TAP_NAME")"
           version="$(scripts/bump.sh "$CASK")"
-          git diff --quiet -- "Casks/$CASK.rb" && exit 0
+          git diff --quiet -- "Casks/$CASK.rb" || echo "version=$version" >>"$GITHUB_OUTPUT"
+
+      - name: Check and commit
+        if: steps.bump.outputs.version
+        env:
+          TAP_NAME: ${{ steps.set-up-homebrew.outputs.tap-name }}
+          CASK: ${{ matrix.cask }}
+          VERSION: ${{ steps.bump.outputs.version }}
+        run: |
+          cd "$(brew --repository "$TAP_NAME")"
           brew style "Casks/$CASK.rb"
           brew audit --cask --online "$TAP_NAME/$CASK"
           # Pushes made with GITHUB_TOKEN do not start the tests workflow, so install here.
           brew install --cask "$TAP_NAME/$CASK"
           brew uninstall --cask "$TAP_NAME/$CASK"
-          git commit --message "$CASK $version" -- "Casks/$CASK.rb"
+          git commit --message "$CASK $VERSION" -- "Casks/$CASK.rb"
 
       # setup-homebrew checks out the run's commit as local `main`,
       # so a manual run on another branch must not push.
